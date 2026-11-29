@@ -2,7 +2,7 @@
 
 ## Direction
 
-Aivara runs five agents: MaMa the architect, MeMe the engineer, MiMi the innovator, MoMo the adversary, and Root the enabler. Each needs the same shared skills and an identity that survives a rewrite, and copying those by hand lets the copies drift. This repository is their single home. The scope is the shared skills and one profile per agent. What belongs to one project stays in that project: its spec, its design, and its code. Deferred by decision: per-agent tools, and any profile that does not join the fleet.
+AIvara runs five agents: MaMa the architect, MeMe the engineer, MiMi the innovator, MoMo the adversary, and Root the enabler. Each needs the same shared skills and an identity that survives a rewrite, and copying those by hand lets the copies drift. This repository is their single home. The scope is the shared skills and one profile per agent. What belongs to one project stays in that project: its spec, its design, and its code. Deferred by decision: per-agent tools, and any profile that does not join the fleet.
 
 ## Requirements
 
