@@ -12,6 +12,8 @@ Write the smallest document the task needs. Keep one fact in one place. A docume
 - `docs/SPEC8N.md` — the authoritative direction, product behaviour, and system shape.
 - `docs/DESIGN.md` — the design system, brand styles, colours, typography, and spacing.
 
+The organisation's name, its meaning and the rule a product name follows live in `aivara-se/.github/docs/BRAND.md`, and no other file repeats them. A project cites that document; it does not restate the naming rule.
+
 The spec owns behaviour and mechanism. `docs/DESIGN.md` owns visual tokens. An ADR owns the decision and its cost. Never restate another file's fact. No document carries history, except the ADR, which keeps what it displaced.
 
 ## Writing
