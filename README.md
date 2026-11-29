@@ -1,6 +1,6 @@
 # The `aivara-se` agent configuration
 
-This repository holds the shared configuration for Aivara's agents: one profile per agent, and the skills every agent reads. It is deliberately small. If a line does not prevent a collision or settle a decision, cut it.
+This repository holds the shared configuration for AIvara's agents: one profile per agent, and the skills every agent reads. It is deliberately small. If a line does not prevent a collision or settle a decision, cut it.
 
 ## The agents
 

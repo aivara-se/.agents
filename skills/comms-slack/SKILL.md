@@ -1,6 +1,6 @@
 ---
 name: comms-slack
-description: Facts for using Slack as an Aivara agent — identities and observable behaviour
+description: Facts for using Slack as an AIvara agent — identities and observable behaviour
 ---
 
 Use this when setting up, debugging, or changing Slack for an agent profile.
