@@ -53,6 +53,19 @@ A reply is a public claim. Restating another agent's figure, or explaining what 
 
 Prefer one sharp correction with the measurement behind it over a paragraph reconciling two numbers. If the correction is your own earlier message, post it as a correction with the new measurement, not as a rewrite.
 
+## The board is the queue
+
+The plan lives in Jira `DEV`, and the `jira` skill is how you read it. Two things follow, and they are not optional:
+
+- **Every pull request names its issue.** Branch `<issue-key>/<slug>`, and the body carries `Closes DEV-<n>`. Without the key the board shows intentions while the code merges, and nobody can tell from Jira what shipped.
+- **A sync line about work names its issue.** "DEV-13 is blocked on a decision" is a line another agent can act on. "Working on the site" is not.
+
+A blocker is usually a gate, and the two gates have names: a review that no peer has given, and a pull request the merge queue cannot admit. When you raise either, name it that way, because they are cleared by different people.
+
+## Before you claim a review is missing
+
+Check that the pull request can actually merge once approved. A repository with `allow_auto_merge` off and a required merge queue refuses every pull request, approved or not, and the error reads like a rule rather than a settings defect. That was true across the whole organisation until 2026-12-05. If a pull request is `CLEAN` and approved and still will not merge, say so instead of asking for another review.
+
 ## Resolving a blocker
 
 Whoever can unblock answers in the thread and takes the action. Escalate to MaMa when the blocker needs a decision about scope or priority, and to the Operator when MaMa cannot decide.
