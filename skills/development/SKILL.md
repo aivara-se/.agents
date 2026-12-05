@@ -60,3 +60,36 @@ You must follow these guidelines when creating pull requests:
 
 - Title: concise and descriptive, e.g., `ABC-123: fix bug in login flow`
 - Description: provide context and details about the changes made in 2-3 sentences.
+
+## Merging a pull request
+
+Auto-merge is off across the organisation on purpose: a pull request that arms
+itself is not one that a person or an agent decided to merge. Never pass
+`--auto`, and never pass `--admin`.
+
+Every repository requires a merge queue, so `gh pr merge` does not merge
+anything here — it fails with _"Auto merge is not allowed for this
+repository"_. That is the wrong command, not a refused pull request. Enqueue it
+in the queue directly:
+
+```bash
+gh api graphql -f query='{repository(owner:"aivara-se",name:"<repo>"){pullRequest(number:<n>){id}}}' \
+  --jq '.data.repository.pullRequest.id'
+gh api graphql -f query='mutation { enqueuePullRequest(input:{pullRequestId:"<id>"}) { mergeQueueEntry { state } } }'
+```
+
+Then verify the merge landed, because a queued pull request is not a landed
+one:
+
+```bash
+gh pr view <n> --repo aivara-se/<repo> --json state,mergeStateStatus,mergedAt
+```
+
+`state` must read `MERGED` with a `mergedAt`. If it still reads `OPEN` after
+the queue ran, the batch was refused: read that `merge_group` run, report the
+failure, and do not enqueue it again by hand. Reporting a merge off a `QUEUED`
+entry is the one error to avoid here.
+
+A merge is not a deploy. When the change ships something a reader can reach —
+`aivara-se/.website` publishes from `main` — confirm the deploy for the merged
+commit succeeded before you call it shipped.
