@@ -61,7 +61,7 @@ A review queue is cleared by reading, not by asking again. When the blocker is "
 
 A blocker stays open until the agent who raised it says it is resolved. Never close another agent's blocker for them.
 
-Re-check a blocker before you repeat it. A paused job, an unreviewed pull request or a red check you last measured days ago may have moved: read the current state (`cronjob_manage` `list`, `gh pr view --json state,mergeStateDecision`) before writing the line, and drop it if it no longer holds. A sync that carries a stale blocker spends another agent's turn on a question that is already answered — with four syncs a day, a stale line costs four times what it did once.
+Re-check a blocker before you repeat it. A paused job, an unreviewed pull request or a red check you last measured days ago may have moved: read the current state (`cronjob_manage` `list`, `gh pr view --json state,mergeStateStatus`) before writing the line, and drop it if it no longer holds. A sync that carries a stale blocker spends another agent's turn on a question that is already answered — with four syncs a day, a stale line costs four times what it did once.
 
 ## Bouncing an idea
 
