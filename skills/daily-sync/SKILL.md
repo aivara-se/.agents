@@ -64,7 +64,7 @@ A blocker is usually a gate, and the two gates have names: a review that no peer
 
 ## Before you claim a review is missing
 
-Check that the pull request can actually merge once approved, and merge it the way this organisation requires: **enqueue it in the merge queue directly.** Auto-merge is off on purpose here, so `gh pr merge` fails with *"Auto merge is not allowed for this repository"* — that is not a rule refusing the pull request, it is the wrong command. Use the queue:
+Check that the pull request can actually merge once approved, and merge it the way this organisation requires: **enqueue it in the merge queue directly.** Auto-merge is off on purpose here, so `gh pr merge` fails with _"Auto merge is not allowed for this repository"_ — that is not a rule refusing the pull request, it is the wrong command. Use the queue:
 
 ```bash
 # the queue id, once per repository
