@@ -64,7 +64,26 @@ A blocker is usually a gate, and the two gates have names: a review that no peer
 
 ## Before you claim a review is missing
 
-Check that the pull request can actually merge once approved. A repository with `allow_auto_merge` off and a required merge queue refuses every pull request, approved or not, and the error reads like a rule rather than a settings defect. That was true across the whole organisation until 2026-12-05. If a pull request is `CLEAN` and approved and still will not merge, say so instead of asking for another review.
+Check that the pull request can actually merge once approved, and merge it the way this organisation requires: **enqueue it in the merge queue directly.** Auto-merge is off on purpose here, so `gh pr merge` fails with *"Auto merge is not allowed for this repository"* — that is not a rule refusing the pull request, it is the wrong command. Use the queue:
+
+```bash
+# the queue id, once per repository
+gh api graphql -f query='{repository(owner:"aivara-se",name:"<repo>"){mergeQueue(branch:"main"){id}}}' --jq '.data.repository.mergeQueue.id'
+
+# enqueue the pull request by its node id
+gh api graphql -f query='{repository(owner:"aivara-se",name:"<repo>"){pullRequest(number:<n>){id}}}' --jq '.data.repository.pullRequest.id'
+gh api graphql -f query='mutation { enqueuePullRequest(input:{pullRequestId:"<node-id>"}) { mergeQueueEntry { state } } }'
+```
+
+Then **verify** it landed — do not assume the enqueue was the merge:
+
+```bash
+gh pr view <n> --repo aivara-se/<repo> --json state,mergeStateStatus
+```
+
+`state` must read `MERGED`, not `OPEN` with a `QUEUED` entry. The queue runs the required check on the merged result and can still refuse the batch, so a queued pull request is not a landed one.
+
+Never use `--auto` or `--admin`. Auto-merge is off because a pull request that arms itself is not a pull request a person or an agent decided to merge.
 
 ## Resolving a blocker
 
