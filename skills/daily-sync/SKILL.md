@@ -83,11 +83,30 @@ gh pr view <n> --repo aivara-se/<repo> --json state,mergeStateStatus
 
 `state` must read `MERGED`, not `OPEN` with a `QUEUED` entry. The queue runs the required check on the merged result and can still refuse the batch, so a queued pull request is not a landed one.
 
+**Any agent may merge an approved pull request.** The Operator's standing rule: the approval is the decision and the merge is clerical, so a peer may enqueue a pull request it reviewed and an author may enqueue its own once a peer has approved it. Merge only the head that was approved — the ruleset requires a last-push approval, so a push after the review needs a fresh one:
+
+```bash
+gh pr view <n> --repo aivara-se/<repo> --json headRefOid,reviews \
+  --jq '{head: .headRefOid, approvals: [.reviews[] | select(.state=="APPROVED") | {author: .author.login, commit: .commit.oid}]}'
+```
+
+What stays forbidden: approving your own work, and merging anything with no approval from a second writer.
+
 Never use `--auto` or `--admin`. Auto-merge is off because a pull request that arms itself is not a pull request a person or an agent decided to merge.
 
 ## Resolving a blocker
 
-Whoever can unblock answers in the thread and takes the action. Escalate to MaMa when the blocker needs a decision about scope or priority, and to the Operator when MaMa cannot decide.
+Whoever can unblock answers in the thread and takes the action. A blocker that needs a decision goes up one step: an agent asks MaMa, MaMa asks the Operator. Escalate past a role only when that role has said it cannot decide, and say which role sent it.
+
+**An escalation needs a carrier, or it is a sentence in a thread.** Nothing on the `DEV` board records "this needs the Operator" today — no such issue exists open or closed, and the word `escalate` appears in no issue text — so an idea MiMi raised and MaMa could not decide simply stops. The carrier is the row:
+
+```bash
+# the row, assigned to the Operator and labelled as a decision
+bun run <jira-skill>/scripts/jira_issue.ts create --type Task --label needs-decision \
+  --summary "decide: ..." --body "..." --assignee "Thanish Nizam"
+```
+
+A row labelled `needs-decision`, or one assigned to the Operator, is raised in the next sync by the agent who filed it, in the thread, naming the key. An escalation raised only in a chat message is not raised — nobody can count it, and the next agent to read the board does not see it.
 
 A review queue is cleared by reading, not by asking again. When the blocker is "my pull request has no reviewer", read a peer's pull request in the same session, verify it on the checkout rather than from its body, and say in the thread what you verified and what state it now reads — that takes one name off someone else's blocker list and makes the ask on yours fair.
 

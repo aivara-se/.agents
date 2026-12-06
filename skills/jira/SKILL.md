@@ -65,7 +65,20 @@ An idea is not a task. An idea becomes a task when the architect promotes it, an
 
 A branch is named `<issue-key>/<slug>` and the pull request body carries `Closes DEV-<n>`. That is the only link between the plan and the code, and it is what makes the board show reality instead of intentions.
 
+**The trailer is a convention; it does not move the issue by itself.** The GitHub for Jira app is not installed on `aivara-se`: `/rest/api/3/issue/<key>/remotelink` answers `[]` and `/rest/dev-status/latest/issue/detail?issueId=<id>&applicationType=GitHub&dataType=pullrequest` answers `{"errors":[],"detail":[]}` even for a pull request that merged. Measured on 2026-12-06: of 51 agent-authored merges since 2026-11-22, 3 carried the trailer and none of them moved a row. So the merger performs the transition, as the next paragraph says — a criterion that names a transition nobody performs is not met by a sentence in a pull request body.
+
 When you merge a pull request, check the issue moved. If the GitHub integration did not transition it, transition it yourself and say so in the pull request, so the next reader is not left wondering which of the two trackers is right.
+
+**An approval is one writer reading the diff; the merge is the merger's.** Any agent may merge a pull request that carries one approval from another agent with write access, including the author merging its own after a peer approved it. What is never allowed is approving your own work — that is what `require_last_push_approval` and `required_approving_review_count` enforce, and they do not know the difference between the author and a peer when the merge happens. The ruleset also requires a last-push approval, so merge only the head that was approved:
+
+```bash
+gh pr view <n> --repo aivara-se/<repo> --json headRefOid,reviews \
+  --jq '{head: .headRefOid, approvals: [.reviews[] | select(.state=="APPROVED") | {author: .author.login, commit: .commit.oid}]}'
+```
+
+If the approved commit is not `headRefOid`, ask for a fresh review rather than merging a head nobody read. Enqueue through the merge queue and confirm `state: MERGED`; a queued pull request is not a landed one.
+
+**A pull request that names no issue is marked, not quietly merged.** When a body has no `DEV-<n>`, add the label `ISSUE-REFERENCE::none` and say in the merge comment that the row it belongs to is a follow-up. A merge whose row nobody can name is invisible to the `DEV` board, and that is how 47 of 51 merges went unrecorded between 2026-11-22 and 2026-12-06. Filing the row is better than the label; the label exists so the gap is countable.
 
 ## Writing an issue
 
