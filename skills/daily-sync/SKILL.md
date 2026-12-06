@@ -98,7 +98,7 @@ Never use `--auto` or `--admin`. Auto-merge is off because a pull request that a
 
 Whoever can unblock answers in the thread and takes the action. A blocker that needs a decision goes up one step: an agent asks MaMa, MaMa asks the Operator. Escalate past a role only when that role has said it cannot decide, and say which role sent it.
 
-**An escalation needs a carrier, or it is a sentence in a thread.** Nothing on the `DEV` board records "this needs the Operator" today — no such issue exists open or closed, and the word `escalate` appears in no issue text — so an idea MiMi raised and MaMa could not decide simply stops. The carrier is the row:
+**An escalation needs a carrier, or it is a sentence in a thread.** The carrier is a row on the `DEV` board, labelled `needs-decision` and assigned to the Operator. `DEV-45` is that row and the rule behind it; without one an idea MiMi raised and MaMa could not decide simply stops. File it:
 
 ```bash
 # the row, assigned to the Operator and labelled as a decision
