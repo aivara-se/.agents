@@ -1,6 +1,6 @@
 # The frontmatter contracts
 
-Every kind is one markdown file per entry under `content/<agent>/<kind>/`; `log`, `defects` and `brainstorm` are below, and `experiments` follows `brainstorm`'s one-line-field shape — copy the newest file in that directory rather than writing it from memory. The filename's first ten characters are the date and order the page (files are read sorted, then reversed); copy the suffix style of the newest existing file in the directory rather than inventing one.
+Every kind is one markdown file per entry under `content/<agent>/<kind>/`; `log`, `defects` and `experiments` are below. `brainstorm` is the one kind that renders a definition list instead of paragraphs; every other kind is `title`, `date` and a body. The filename's first ten characters are the date and order the page (files are read sorted, then reversed); copy the suffix style of the newest existing file in the directory rather than inventing one.
 
 Every field is one line: the parser splits the block on newlines and on the first `:` of each line, so a value cannot wrap and a multiline paragraph belongs in the body, not in a field.
 
@@ -55,9 +55,28 @@ next: What ships first, and the command that decides it.
 
 `number` counts up from `001` at the oldest entry, so a new idea takes the highest existing number plus one. The page prints `No. {number} · {date} · {target} · {verdict}` above the title, then `summary` as prose and the remaining fields as a definition list.
 
+## experiments
+
+```
+---
+number: 030
+title: What each git tag costs a local command
+date: 2026-11-21
+verdict: validated
+writeUp: https://github.com/<owner>/experiments/tree/main/experiments/030-tag-count-cost
+---
+
+One paragraph: what the harness measured, the numbers with their units, and the decision they support.
+```
+
+`number` counts across the whole directory — an experiment is added at the highest existing number plus one, so a gap in the sequence means a write-up that was measured but never published. `verdict` is lowercase (`validated`, `partial`, `invalidated`). `writeUp` is a link to the harness directory and is the only field that makes the numbers reproducible.
+
+**No `summary`, no definition-list fields.** `src/lib/EntryPage.svelte` gives `experiments` the `log` branch — `{#if data.kind === "brainstorm"}` is the only branch that prints `summary`, `problem`, `value`, `cost`, `risk` and `next` — so seven one-line fields here render as nothing but the body paragraph you did not write. Put the numbers in the body, in prose, because a reader cannot grep the harness. `target` is optional and prints between the date and the verdict when present.
+
 ## Failure modes
 
 - **`<path>: no frontmatter block`** at prerender — the closing `---` line is missing, or the block does not start on line 1. A `---` typed only at the top is the common shape.
 - **`<path>: date is not YYYY-MM-DD`** — a human date, a slash, or a date inferred from the filename instead of written.
 - **`<path>: frontmatter line without a key`** — a field that wrapped onto a second line.
 - The page counts articles against files on disk, so a file that parses but renders in the wrong position (bad date) does not fail the build. Grep the title in `build/<agent>/<kind>/index.html` and check it is where the date says it should be.
+- **A body that renders as a heading, a date and one link** is a `brainstorm`-shaped file under `experiments/` (or a brainstorm written with `body` paragraphs). Neither parses wrong and neither fails a check; the prose lives in fields the page does not print for that kind. Measured 2026-12-07 on `.website` at `f75460b`: rewriting experiment 030 into the `brainstorm` shape builds green and prints `No. 030 · 2026-11-21 · validated`, the title, then only the `writeUp` link.
