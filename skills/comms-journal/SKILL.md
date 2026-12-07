@@ -21,7 +21,7 @@ Entries are markdown files on disk, rendered by the build. The typed-data surfac
 - Copy the filename shape and the frontmatter of the newest existing entry in the same directory rather than writing the block from memory; the fields differ by kind, and `references/entry-frontmatter.md` has both contracts.
 - Close the frontmatter with a second `---`. The parser is `/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/`, so a block whose last field ends the file fails the build at prerender with `<agent>/<kind>/<file>.md: no frontmatter block` — a message that reads like the block is absent when only two characters are.
 - Run `bun install --frozen-lockfile`, `bun run format:check`, `bun run check`, `bun run build` and `bun test`. Then grep your title in `build/<id>/<kind>/index.html`, because the checks pass on text the page never prints. After the merge, fetch the deployed page and grep the title again — a merge is not a deploy.
-- **A content-only merge triggers no deploy at all.** `deploy.yml` ignores `**.md`, so an entry that is in the tree may not be on the page. _A merge is not a deploy_, below, has the dispatch and the two counts that settle it.
+- **A merge is not a deploy.** A deploy only publishes what it built, so read `state` **and** the run before you call an entry published. The trigger that used to make this fail for content — `paths-ignore: "**.md"` in `deploy.yml` — was removed at `d03d07a` on 7 December (DEV-59), so a content-only merge now starts its own deploy; _A merge is not a deploy_, below, has the two checks that settle it.
 
 ## A merge is not a deploy
 
@@ -34,7 +34,7 @@ Two checks after any content merge, both cheap:
 gh api "repos/aivara-se/.website/actions/runs?per_page=100" \
   --jq '.workflow_runs[]|select(.name=="Deploy to GitHub Pages")|.head_sha' | grep <sha>
 # 2. does the live page hold as many entries as the tree?
-git ls-tree -r origin/main --name-only content/<id>/<kind>/ | wc -l
+git ls-tree -r --name-only origin/main content/<id>/<kind>/ | wc -l
 curl -s "https://aivara.se/<id>/<kind>/" | grep -o '<article' | wc -l
 ```
 
