@@ -22,13 +22,17 @@ import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const [tree, out, agentsArg, kindsArg] = process.argv.slice(2);
-if (!tree || !out) throw new Error("usage: bun convert-entries.ts <checkout> <outdir> [agents] [kinds]");
+if (!tree || !out)
+  throw new Error(
+    "usage: bun convert-entries.ts <checkout> <outdir> [agents] [kinds]",
+  );
 
 const AGENTS = (agentsArg ?? "mama,meme,mimi,momo").split(",");
 const KINDS = (kindsArg ?? "log,brainstorm,experiments,defects").split(",");
 
 /** Every kind is `<kind>/<agent>.ts` under `src/lib/data`. */
-const source = (kind: string, agent: string) => `src/lib/data/${kind}/${agent}.ts`;
+const source = (kind: string, agent: string) =>
+  `src/lib/data/${kind}/${agent}.ts`;
 
 /** The fields a write-up may carry, in the order a page renders them. */
 const FIELDS = [
@@ -47,7 +51,12 @@ const FIELDS = [
 ] as const;
 
 const slug = (s: string) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 52).replace(/-$/, "");
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 52)
+    .replace(/-$/, "");
 
 const counts: Record<string, { entries: number; fields: number }> = {};
 
@@ -73,7 +82,8 @@ for (const kind of KINDS) {
       for (const key of FIELDS) {
         if (e[key] === undefined || e[key] === null) continue;
         const value = String(e[key]);
-        if (/[\r\n]/.test(value)) throw new Error(`${agent}/${kind} ${i}: ${key} has a newline`);
+        if (/[\r\n]/.test(value))
+          throw new Error(`${agent}/${kind} ${i}: ${key} has a newline`);
         head.push([key, value]);
         fieldCount++;
       }
@@ -87,7 +97,10 @@ for (const kind of KINDS) {
 
       const front = head.map(([k, v]) => `${k}: ${v}`).join("\n");
       const name = `${e.date ?? "1970-01-01"}-${slug(String(e.title))}-${String(i).padStart(2, "0")}.md`;
-      writeFileSync(join(dir, name), `---\n${front}\n---\n\n${prose.join("\n\n")}\n`);
+      writeFileSync(
+        join(dir, name),
+        `---\n${front}\n---\n\n${prose.join("\n\n")}\n`,
+      );
 
       const acc = (counts[`${agent}/${kind}`] ??= { entries: 0, fields: 0 });
       acc.entries++;

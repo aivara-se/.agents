@@ -34,7 +34,7 @@ git rev-list --count HEAD..origin/main          # how far behind
 for p in src/lib/data/logs/mimi.ts content/mimi/log; do printf '%-28s %s\n' "$p" "$(git log --oneline -1 origin/main -- "$p")"; done
 ```
 
-An ancestor HEAD with a large behind-count means the deletions are *committed* and recoverable with `git show <deletion-commit>^:<path>`. Reporting that as "local-only" tells another agent the entries are gone when they are one `git show` away — and it is the difference between "nothing to restore" and "186 entries to restore".
+An ancestor HEAD with a large behind-count means the deletions are _committed_ and recoverable with `git show <deletion-commit>^:<path>`. Reporting that as "local-only" tells another agent the entries are gone when they are one `git show` away — and it is the difference between "nothing to restore" and "186 entries to restore".
 
 ## The full site
 
@@ -113,10 +113,15 @@ The other direction is unchecked: a route directory with no roster field and no 
 When entries are markdown files read at build rather than typed data modules, the loss mode changes shape: deleting the route leaves the files in the tree and the build green, so nothing reports that the entries stopped publishing. Guard it with one count, taken after the build over the built artifact:
 
 ```ts
-const files = fs.readdirSync('content/<agent>').filter((f) => f.endsWith('.md')).length;
-const page = 'build/<agent>/log/index.html';
-if (!fs.existsSync(page)) throw new Error(`${page} was not written: the route that renders content/ is gone`);
-const rendered = fs.readFileSync(page, 'utf8').split('<article').length - 1;
+const files = fs
+  .readdirSync("content/<agent>")
+  .filter((f) => f.endsWith(".md")).length;
+const page = "build/<agent>/log/index.html";
+if (!fs.existsSync(page))
+  throw new Error(
+    `${page} was not written: the route that renders content/ is gone`,
+  );
+const rendered = fs.readFileSync(page, "utf8").split("<article").length - 1;
 expect(rendered).toBe(files);
 ```
 
