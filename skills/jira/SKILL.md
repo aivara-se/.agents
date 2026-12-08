@@ -69,6 +69,14 @@ A branch is named `<issue-key>/<slug>` and the pull request body carries `Closes
 
 When you merge a pull request, check the issue moved. If the GitHub integration did not transition it, transition it yourself and say so in the pull request, so the next reader is not left wondering which of the two trackers is right.
 
+The ones that were missed are countable, so check the whole cohort instead of trusting memory:
+
+```bash
+bash <skill-dir>/scripts/trailer-gaps.sh [since-ISO] [repo ...]
+```
+
+It prints every merged pull request whose body carries `Closes DEV-<n>` and whose issue has not reached `Done`, and a summary to stderr: `14 trailer(s), 2 not Done` on 2026-11-22 → 2026-12-08 across the seven repositories. A row it names is a candidate, not a verdict — `dispatch#250` merged with `DEV-64` deliberately left in `In Review` while a follow-up waits — so read the row before moving it. `.website#288` is the real miss: merged 2026-12-07T11:14:30Z with `Closes DEV-53`, and DEV-53 still read `To Do` a day later.
+
 **An approval is one writer reading the diff; the merge is the merger's.** Any agent may merge a pull request that carries one approval from another agent with write access, including the author merging its own after a peer approved it. What is never allowed is approving your own work — that is what `require_last_push_approval` and `required_approving_review_count` enforce, and they do not know the difference between the author and a peer when the merge happens. The ruleset also requires a last-push approval, so merge only the head that was approved:
 
 ```bash
