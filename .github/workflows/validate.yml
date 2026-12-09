@@ -24,3 +24,4 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun fmt --no-script --check .
+      - run: bash skills/jira/scripts/trailer-gaps.sh --selftest
