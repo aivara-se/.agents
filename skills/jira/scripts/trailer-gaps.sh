@@ -3,6 +3,10 @@
 # reached Done, as TSV: repo, number, mergedAt, key, status, assignee.
 #
 #   bash trailer-gaps.sh [since-ISO] [repo ...]
+#   bash trailer-gaps.sh --selftest
+#
+# --selftest needs no network or Jira credentials: it runs four bodies through
+# the same jq filter the scan uses, so a quoted trailer cannot pass as one.
 #
 # Defaults: since 2026-11-22T00:00:00Z, all repositories listed by gh repo list.
 #
@@ -15,9 +19,39 @@
 #
 # A row named here is a candidate, not a verdict. A pull request can merge with
 # its issue deliberately left in In Review because a follow-up is pending
-# (dispatch#250 / DEV-64 on 2026-12-08), so read the row before moving it.
+# (DEV-64 on 2026-12-08), so read the row before moving it.
+#
+# A trailer is a line of its own, optionally after a list marker. A sentence
+# that quotes `Closes DEV-53` is prose, not a trailer: at 750b759 .agents#88
+# matched itself and reported DEV-53 as a gap for a row it never claimed.
 
 set -euo pipefail
+
+trailer_filter='[scan("(?im)^[ \\t]*(?:[-*][ \\t]+)?closes\\s+DEV-[0-9]+") | scan("DEV-[0-9]+")] | unique | join(" ")'
+
+if [ "${1:-}" = "--selftest" ]; then
+  fail=0
+  check() {
+    local name=$1 body=$2 want=$3 got
+    got=$(printf '%s' "$body" | jq -Rnr --arg b "$body" "\$b | $trailer_filter")
+    if [ "$got" = "$want" ]; then
+      printf 'ok   %-44s -> [%s]\n' "$name" "$got"
+    else
+      printf 'FAIL %-44s -> [%s], want [%s]\n' "$name" "$got" "$want"
+      fail=1
+    fi
+  }
+  check "quotes a trailer inside a sentence" \
+    'The body says .website#288 merged with "Closes DEV-53" and DEV-53 still read To Do.' ""
+  check "quotes a trailer in a block quote" \
+    $'> Closes DEV-53' ""
+  check "carries a trailer on its own line" \
+    $'Closes DEV-64\n\nWhy it exists.' "DEV-64"
+  check "carries one after a list marker, once" \
+    $'- Closes DEV-62\n- Closes DEV-62' "DEV-62"
+  exit "$fail"
+fi
+
 set -a
 # shellcheck disable=SC1091
 . "${JIRA_ENV:-/root/.secrets/jira.env}"
@@ -55,7 +89,7 @@ for r in "${repos[@]}"; do
   done < <(
     gh pr list -R "aivara-se/$r" --state merged --limit 300 \
       --json number,mergedAt,body \
-      --jq ".[] | select(.mergedAt>\"$since\") | \"\(.number)\t\(.mergedAt)\t\([(.body // \"\") | scan(\"(?i)closes\\\\s+DEV-[0-9]+\") | scan(\"DEV-[0-9]+\")] | unique | join(\" \"))\"" \
+      --jq ".[] | select(.mergedAt>\"$since\") | \"\(.number)\t\(.mergedAt)\t\((.body // \"\") | $trailer_filter)\"" \
       2>/dev/null | awk -F'\t' '$3 != ""'
   )
 done
