@@ -1,6 +1,6 @@
 ---
 name: nanolize
-description: Rewrite a repository smaller with nanolize; wired per sandbox.
+description: Rewrite repos smaller with nanolize; wired per sandbox.
 ---
 
 # nanolize: evidence-backed repository rewrite
@@ -13,8 +13,9 @@ https://github.com/NVlabs/nanolize · docs: https://nvlabs.github.io/nanolize/do
 
 Three parts, all installed in your sandbox:
 
-- **The CLI** at `/root/.local/bin/nanolize`. It is not on the default `PATH`; call it
-  by that absolute path or add `$HOME/.local/bin` yourself.
+- **The CLI** at `/root/.local/bin/nanolize`. `/root/.bashrc` and `/root/.profile` put
+  `$HOME/.local/bin` on `PATH`, so a shell that reads either finds it unqualified; only a
+  cleared environment (`env -i`) misses it. Call it by the absolute path when in doubt.
 - **The MCP server**, `nanolize serve`, registered per profile as the `nanolize` server.
   Its tools appear as `mcp__nanolize__<tool>` (51 of them) behind `tool_search`.
 - **The author runner**: Command Code (`cmd`), authenticated as the fleet's shared
@@ -53,9 +54,13 @@ its camelCase token usage (`inputTokens`, `cacheReadTokens`) into the snake_case
 `usage` object nanolize reads (`input_tokens`, `cache_read_input_tokens`). Without it the
 author's trial fails with `no_usage` and the job pauses before preparing anything.
 
-Pass the same file to `--runner`, and to `--controller-policy` / `--check-validation`
-when you use `--strategy controller`. Under `--strategy fixed` the controller is not
-needed, which is what the fleet uses.
+Pass the runner file to `--runner` only. `--controller-policy` and `--check-validation`
+take their own policy object — `runner_argv`, `max_rounds` and the rest — and fed the
+runner array they die with `dictionary update sequence element #0 has length 7`. Under
+`--strategy fixed` neither the controller policy nor its runner is needed, which is what
+the fleet uses; `--strategy controller` is not usable with `cmd` at all, because the
+controller trial asks for a structured tool call and `cmd` answers in `finalText`, so the
+trial reports `no_answer` and `missing_usage`.
 
 ## A run, end to end
 
