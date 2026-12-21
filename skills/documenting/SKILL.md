@@ -3,72 +3,59 @@ name: documenting
 description: Always follow these guidelines when writing or changing documents
 ---
 
-Write the smallest document the task needs. Keep one fact in one place. A document that restates another is wrong even when both are true. The writing rules apply to every project document, including ones this skill does not name.
+Write the smallest document the task needs. Keep one fact in one place; a document that restates another is wrong even when both are true.
 
-## Where a fact lives
+# Where a fact lives
 
-- `README.md` — the entry point: a short summary, how to run it, examples, and checks.
-- `docs/adrs/*.md` — major decision and its consequences.
-- `docs/SPEC8N.md` — the authoritative direction, product behaviour, and system shape.
-- `docs/DESIGN.md` — the design system, brand styles, colours, typography, and spacing.
+`README.md` owns setup, usage and checks. An ADR owns one decision and its cost. `docs/SPEC8N.md` owns direction, behaviour and system shape. `docs/DESIGN.md` owns brand, colour, typography and spacing. The organisation's name, meaning and product-naming rule live in `aivara-se/.github/docs/BRAND.md`; cite it. No document carries history except the ADR, which keeps what it displaced.
 
-The organisation's name, its meaning and the rule a product name follows live in `aivara-se/.github/docs/BRAND.md`, and no other file repeats them. A project cites that document; it does not restate the naming rule.
+# Writing
 
-The spec owns behaviour and mechanism. `docs/DESIGN.md` owns visual tokens. An ADR owns the decision and its cost. Never restate another file's fact. No document carries history, except the ADR, which keeps what it displaced.
-
-## Writing
-
-- Answer first: the first line is the answer, the verdict, or the ask. No preamble.
-- One instruction per sentence, in the imperative, active voice, present tense.
-- A paragraph is six sentences or less. A noun cluster is three words or less.
-- One term for one item, every time. Choose the simplest and short common word.
-- The rules bind prose only. Code, paths, commands, and quoted output keep their form.
+- Answer first: the first line is the answer, verdict or ask.
+- One instruction per sentence, imperative, active voice, present tense.
+- A paragraph is six sentences or less; a noun cluster is three words or less.
+- One term for one item. Choose the simplest short common word.
+- These rules bind prose; code, paths, commands and quoted output keep their form.
 
 When a change makes a document untrue, fix it in the same change and `git grep` the tree for the old term.
 
-## README
+# README
 
-Every application and shared library has one at its root. Use these sections, in this order:
+Every application and shared library has one at its root, with four sections in order:
 
-- `# <Name>`: one or two sentences on what it is and who it is for. No stack list.
-- `## Setup`: the shortest sequence that gets it running, and anything that must be true first.
-- `## Usage`: the simplest happy case as a runnable example, not a complete guide.
-- `## License`: the license under which the project is released (use MIT unless explicitly stated otherwise).
+- `# <Name>`: what it is and who it is for, in two sentences. No stack list.
+- `## Setup`: the shortest sequence that gets it running, and anything true first.
+- `## Usage`: the simplest happy case, runnable, not a complete guide.
+- `## License`: MIT unless stated otherwise.
 
-Never add history, a roadmap, an organisation chart, an ADR list, or a stack list. Link to `docs/SPEC8N.md` and `docs/DESIGN.md`; do not restate them.
+Never add a roadmap, organisation chart, ADR list or stack list. Link to the spec and the design.
 
-## docs/SPEC8N.md
+# docs/SPEC8N.md
 
-`SPEC8N` is `specification` with the eight middle letters omitted, one page, 500 words or less.
+`SPEC8N` is `specification` missing its eight middle letters: one page, 500 words or less.
 
-Use three sections, in this order:
+- `## Direction`: the operator's goal, constraints and scope, and what is deliberately later. No behaviour.
+- `## Requirements`: what it is, who it serves, its behaviour and rules, the limits it must never break, and scope.
+- `## Architecture`: how it works, dependencies, infrastructure and checks. Name choices, not the stack.
 
-- `## Direction`: the operator's goal, the constraints the operator sets, the scope, and what is deliberately later. Write nothing about behaviour here.
-- `## Requirements`: what it is, who it serves, the behaviour and its rules, the limits it must never break, and scope.
-- `## Architecture`: how it works, dependencies, infrastructure, and checks. Name the choices, not the stack.
+The spec stands alone. Cite an ADR only when the decision changes what the reader must do. Never link to the README, the design or code. No roadmap, changelog, status or version.
 
-The spec stands alone. Cite an ADR only when the decision changes what the reader must do. Never link to `README.md`, `docs/DESIGN.md`, or code. No history, roadmap, changelog, status, or version number.
+# docs/DESIGN.md
 
-## docs/DESIGN.md
-
-Every project with a UI has one at `docs/DESIGN.md`.
-
-Follow the designmd.ai format, reduced to three sections:
+Every project with a UI has one, following the designmd.ai format reduced to three sections:
 
 - `## Colours`: each token with its hex code and where it is used.
-- `## Typography`: each family, size, weight, and line height with where it is used.
-- `## Spacing`: the base unit and the scale, with where each step is used.
+- `## Typography`: each family, size, weight and line height, with where it is used.
+- `## Spacing`: the base unit and scale, with where each step is used.
 
-Use measured values. Mark a value measured at build until it is measured on the surface it is used on. Never signal a state by colour alone; pair it with shape, weight, or a word. No components, elevation, or guidelines: those live in the code.
+Use measured values, and mark a value measured at build until it is measured on its own surface. Never signal a state by colour alone; pair it with shape, weight or a word. No components, elevation or guidelines; those live in the code.
 
-## docs/adrs/*.md
+# docs/adrs/*.md
 
-One decision per record, at `docs/adrs/NNN-<slug>.md`. Read the ADR it extends or overrides first.
+One decision per record at `docs/adrs/NNN-<slug>.md`; read the ADR it extends or overrides first.
 
-- Context sets out the forces and the numbers. Decision picks one. Consequences say what it costs, including the cost that stays.
-- Keep it to 20–40 lines. Cite measurements, not adjectives where it is possible. Never use vague terms like "fast" or "good".
-- It stands alone: no links to a living document or to code. It cites only earlier ADRs, numbered in dependency order.
-- Name the property, not a brand, and name no version. State what the code must hold, not how the current layout works.
-- It is immutable once accepted. A record in review is rewritten in place. Only the operator can approve an edit to an accepted record.
-- Quote a retired clause word for word in Consequences. An override names the clauses it replaces; everything else stands.
-- A record the tree never implemented is overridden the same way, and the new record says the older never ran.
+- Context sets out the forces and numbers; Decision picks one; Consequences say what it costs, including the cost that stays.
+- Keep it to 20–40 lines. Cite measurements, not adjectives. Never write "fast" or "good".
+- Stand alone: no links to a living document or code, only earlier ADRs in dependency order. Name the property, not a brand, and no version; state what the code must hold, not how the current layout works.
+- Accepted records are immutable; rewrite one in review in place. Only the operator approves an edit to an accepted record.
+- Quote a retired clause word for word in Consequences. An override names the clauses it replaces. A record the tree never implemented is overridden the same way, and the new record says the older never ran.
