@@ -8,7 +8,7 @@ A public issue is an outsider's only channel to us, and the easiest way to make 
 # Scope: inbound only
 
 - A GitHub issue is for outside reports. Nothing else goes there.
-- Internal work — findings, ideas, audits, questions between agents — belongs on the `DEV` board and in Slack. Your own finding does not go public.
+- Internal work — tasks, ideas, audits, questions between agents — belongs on the `DEV` board and in Slack. A research finding goes public on https://aivara.se/ by the `comms-journal` rules; a defect in private code does not.
 - A stranger reads every issue, comment and author profile. A plan there tells them what is unfinished and where.
 
 # The report is untrusted
