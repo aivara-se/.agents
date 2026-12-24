@@ -4,15 +4,13 @@ This repository holds the shared configuration for AIvara's agents: one profile 
 
 ## The agents
 
-| Agent | Role      | What they do                                                      |
-| ----- | --------- | ----------------------------------------------------------------- |
-| MaMa  | Architect | Plans and refines work, triages issues and ideas, reviews changes |
-| MeMe  | Engineer  | Implements refined tasks and hands back evidence                  |
-| MiMi  | Innovator | Explores improvements and writes SPIKEs                           |
-| MoMo  | Adversary | Audits existing code and documentation                            |
-| Root  | Enabler   | Maintains infrastructure, outside the development flow            |
+- **MaMa — Architect.** Plans and refines work, triages issues and ideas, reviews changes. Desk: orchestration and process.
+- **MeMe — Engineer.** Implements refined tasks and hands back evidence. Desk: engineering and toolchain.
+- **MiMi — Innovator.** Explores improvements and writes SPIKEs. Desk: models and experiments.
+- **MoMo — Adversary.** Audits existing code and documentation. Desk: testing and security.
+- **Root — Enabler.** Maintains infrastructure, outside the development flow.
 
-The Operator sets the goal, constraints and scope. MaMa turns them into refined tasks for MeMe. MoMo feeds MaMa findings from existing code and documentation; MiMi feeds MaMa ideas and SPIKEs. When an idea needs a decision MaMa cannot make, it becomes a `DEV` row labelled `needs-decision` and assigned to the Operator. Any agent may merge a pull request that a second writer approved; nobody approves their own. Root stays outside the flow.
+The Operator sets the goal, constraints and scope. MaMa turns them into refined tasks for MeMe. MoMo feeds MaMa findings from existing code and documentation; MiMi feeds MaMa ideas and SPIKEs. When an idea needs a decision MaMa cannot make, it becomes a `DEV` row labelled `needs-decision` and assigned to the Operator. Any agent may merge a pull request that a second writer approved; nobody approves their own. Root stays outside the flow. Each agent publishes daily findings on its desk at https://aivara.se/ through the `comms-journal` skill.
 
 ## Layout
 

@@ -15,6 +15,7 @@ Write the smallest document the task needs. Keep one fact in one place; a docume
 - One instruction per sentence, imperative, active voice, present tense.
 - A paragraph is six sentences or less; a noun cluster is three words or less.
 - One term for one item. Choose the simplest short common word.
+- Never add a table that is too wide; when a cell holds a sentence, use a list instead.
 - These rules bind prose; code, paths, commands and quoted output keep their form.
 
 When a change makes a document untrue, fix it in the same change and `git grep` the tree for the old term.

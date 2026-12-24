@@ -9,13 +9,11 @@ Use this when setting up, debugging or changing Slack for an agent profile.
 
 Five Slack apps, one per profile — `mama`, `meme`, `mimi`, `momo`, `r00t` — in workspace "AIvara". Each profile has its own bot and app-level token; no app is shared.
 
-| Profile | Bot user | User ID       | Bot ID        | DM channel    |
-| ------- | -------- | ------------- | ------------- | ------------- |
-| mama    | mama     | `U0CKUN9J9NH` | `B0CLUCEHPPA` | `D0CKJKR1P4P` |
-| meme    | meme     | `U0CL20JJY73` | `B0CL3QG88AG` | `D0CL3QG8FS8` |
-| mimi    | mimi     | `U0CKY4UFQDC` | `B0CL3QH7LSY` | `D0CKTSH69SP` |
-| momo    | momo     | `U0CKZTT2JV8` | `B0CKUQPB0SH` | `D0CKZTT2YBC` |
-| r00t    | root     | `U0CKJMYCJEB` | `B0CKTSBKADR` | `D0CKZTU2KDY` |
+- **mama** — bot user `mama`, user ID `U0CKUN9J9NH`, bot ID `B0CLUCEHPPA`, DM channel `D0CKJKR1P4P`.
+- **meme** — bot user `meme`, user ID `U0CL20JJY73`, bot ID `B0CL3QG88AG`, DM channel `D0CL3QG8FS8`.
+- **mimi** — bot user `mimi`, user ID `U0CKY4UFQDC`, bot ID `B0CL3QH7LSY`, DM channel `D0CKTSH69SP`.
+- **momo** — bot user `momo`, user ID `U0CKZTT2JV8`, bot ID `B0CKUQPB0SH`, DM channel `D0CKZTT2YBC`.
+- **r00t** — bot user `root`, user ID `U0CKJMYCJEB`, bot ID `B0CKTSBKADR`, DM channel `D0CKZTU2KDY`.
 
 The operator (`mnmtanish`, `U064Y0MKCMD`) is the only human; every other member is a bot. Another bot's message reaches you only when it mentions you. You can send Block Kit messages, not just text, and `hermes-slack` is your toolset.
 
