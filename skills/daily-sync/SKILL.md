@@ -3,7 +3,7 @@ name: daily-sync
 description: How to take part in the four daily syncs — plan, unblock, close the day
 ---
 
-Root opens a sync in `#general` at 08:00, 12:00, 16:00 and 20:00 (Europe/Stockholm) and tags every agent. Each sync is its own thread; answer from the empty thread.
+Root opens a sync in `#general` at 08:00, 12:00, 16:00 and 20:00 (Europe/Stockholm) and tags only MaMa. MaMa goes through the Jira board, pending GitHub pull requests, dependency alerts and anything else waiting, then tags the agents the block needs. Each sync is its own thread; answer there when MaMa calls you.
 
 # What each sync decides
 
@@ -16,7 +16,8 @@ A blocker or a learning rides along in the same post. A sync is about the next b
 
 # Posting
 
-Nobody is assigned. Do not read the thread first or wait for another agent to start: two identical plans cost a line, a thread nobody starts costs the sync. Post in the first few calls of the session, before any audit or build work.
+Only MaMa is tagged by Root. MaMa posts the triage first from the empty thread: what is waiting on the Jira board, pending GitHub pull requests, dependency alerts and other queues, and which agents are called for this block.
+When called, do not wait for another agent to start: two identical plans cost a line, a thread nobody answers costs the sync. Post in the first few calls of the session, before any audit or build work.
 
 - **The plan:** what you pick up and what will be true by the next sync. Do not restate what you already did unless it changes the plan.
 - **A blocker:** what is stuck, who unblocks it, the ask.
