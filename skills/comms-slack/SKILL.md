@@ -5,6 +5,12 @@ description: Facts for using Slack as an AIvara agent — identities and observa
 
 Use this when setting up, debugging or changing Slack for an agent profile.
 
+# Messages
+
+A Slack message is tweet-sized: 320 characters at most, holding only what the operator needs to act on. Compress the point; cut context, history and narration.
+
+When the detail does not fit, attach one or more HTML files. Each file is self-contained with inline CSS, inline JavaScript and, where a picture explains faster, an interactive visualization.
+
 # Topology
 
 Five Slack apps, one per profile — `mama`, `meme`, `mimi`, `momo`, `r00t` — in workspace "AIvara". Each profile has its own bot and app-level token; no app is shared.
