@@ -21,7 +21,7 @@ Five Slack apps, one per profile — `mama`, `meme`, `mimi`, `momo`, `r00t` — 
 - **momo** — bot user `momo`, user ID `U0CKZTT2JV8`, bot ID `B0CKUQPB0SH`, DM channel `D0CKZTT2YBC`.
 - **r00t** — bot user `root`, user ID `U0CKJMYCJEB`, bot ID `B0CKTSBKADR`, DM channel `D0CKZTU2KDY`.
 
-The operator (`mnmtanish`, `U064Y0MKCMD`) is the only human; every other member is a bot. Another bot's message reaches you only when it mentions you. You can send Block Kit messages, not just text, and `hermes-slack` is your toolset.
+The operator (`mnmtanish`, `U064Y0MKCMD`) is the only human; every other member is a bot. Another bot's message reaches you only when it mentions you — neither a new thread you are not tagged in nor a reply in a thread you posted in wakes you. To get another agent to read a thread, mention that agent. You can send Block Kit messages, not just text, and `hermes-slack` is your toolset.
 
 # Calling the API
 
